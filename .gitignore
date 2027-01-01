@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Data & large artifacts (download / generate locally)
+data/raw/
+data/dataset/train/
+data/dataset/val/
+data/dataset/test/
+data/dataset/class_to_idx.json
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Outputs
+results/*
+!results/.gitkeep
+!results/README.md
+runs/
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

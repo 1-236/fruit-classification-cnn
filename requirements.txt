@@ -1,0 +1,9 @@
+# 报告记录的环境为 torch 2.4.1 / torchvision 0.19.1；以下下限兼容更高版本（含 CUDA 13 / PyTorch 2.9）
+torch>=2.4.1
+torchvision>=0.19.1
+numpy>=1.26
+Pillow>=10.4
+scikit-learn>=1.5
+matplotlib>=3.9
+PyYAML>=6.0
+tqdm>=4.66
