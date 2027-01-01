@@ -114,7 +114,7 @@ python infer.py --config configs/config.yaml --model resnet18_self --input data/
 
 优化器 AdamW（weight_decay=1e-4），余弦退火按轮更新，批大小 16，最大 60 轮，验证损失连续 8 轮不下降触发早停并回滚最优权重。冻结 ResNet18 的 `conv1`、`bn1`、`layer1`、`layer2`，分类头学习率按骨干的 10 倍设置。
 
-> **数值口径提示**：`baseline_cnn` 严格按报告表 2 的层定义（200704→512 全连接）实现，用 `scripts/check_model.py` 实测其参数量约 103.1 M、约 2.04 GMACs（约 4.08 GFLOPs）。报告正文中的「26.4 M 参数 / 4.2 GMACs」与表 2 逐层数值（仅该全连接层即 102,761,216 参数）不自洽；如需与正文一致，可把 `configs/config.yaml` 中 `baseline.global_pool: true` 打开，改用全局平均池化显著降低参数量。`resnet18_self` 约 11.2 M 参数、1.8 GMACs，与报告表 3 一致。
+> **数值口径说明**：`baseline_cnn` 严格按报告表 2 的层定义（200704→512 全连接，卷积块参数含批归一化层）实现，用 `scripts/check_model.py` 实测其参数量为 103,137,802（103.14 M）、2.039 GMACs（4.078 GFLOPs），报告表 2 合计、表 3、表 8 与正文已统一按此口径。如需显著减小基线体量，可把 `configs/config.yaml` 中 `baseline.global_pool: true` 打开，改用全局平均池化。`resnet18_self` 约 11.18 M 参数、1.814 GMACs，与报告表 3 一致。
 
 ## 7. 权重文件说明
 
